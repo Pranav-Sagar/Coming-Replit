@@ -11,7 +11,7 @@ const BRAND = {
   supportingGray: "#B3B3B3",
 };
 
-const FULL_TEXT = "CUBER";
+const FULL_TEXT = "CUBER";  
 const TYPING_SPEED = 80;
 const RESTART_DELAY = 2500;
 
@@ -93,9 +93,12 @@ export function HeroScrollDemo() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <img src={logoMark} alt="CubeR Logo" className="w-16 h-16 object-contain" />
-            <h1 className="text-4xl md:text-6xl font-bold leading-none" style={{ color: BRAND.supportingCream }}>
-              Coming Soon
+
+            <h1
+              className="text-4xl md:text-6xl font-bold leading-none"
+              style={{ color: BRAND.supportingCream }}
+            >
+              Coming <span style={{ color: BRAND.secondaryRed }}>Soon</span>
             </h1>
           </motion.div>
         }
@@ -132,18 +135,29 @@ export function HeroScrollDemo() {
 
           <div className="h-7 flex items-center">
             <AnimatePresence>
-              {typingDone && (
-                <motion.p
-                  className="text-base tracking-widest font-light"
-                  style={{ color: BRAND.supportingGray }}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                >
-                  BUILD &nbsp;|&nbsp; SCALE &nbsp;|&nbsp; LEAD
-                </motion.p>
-              )}
+             {typingDone && (
+  <motion.div
+    className="flex flex-col items-center"
+    initial={{ opacity: 0, y: 6 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: 6 }}
+    transition={{ duration: 0.25, ease: "easeOut" }}
+  >
+    <p
+      className="text-base tracking-widest font-light"
+      style={{ color: BRAND.supportingGray }}
+    >
+      BUILD &nbsp;|&nbsp; SCALE &nbsp;|&nbsp; LEAD
+    </p>
+
+    <p
+      className="text-sm tracking-wide font-light mt-3"
+      style={{ color: BRAND.supportingGray }}
+    >
+      hello@cubergroup.com
+    </p>
+  </motion.div>
+)}
             </AnimatePresence>
           </div>
         </div>

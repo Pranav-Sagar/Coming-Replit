@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Scroll Animation Demo"
+title = "Cuber Group"
 version = "1.0.0"
 id = "artifacts/scroll-demo"
 router = "path"
